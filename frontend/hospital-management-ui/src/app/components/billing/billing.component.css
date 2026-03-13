@@ -1,0 +1,29 @@
+.header-actions { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.filter-select { max-width: 180px; }
+.table-card { padding: 0; overflow: hidden; }
+.table-wrapper { overflow-x: auto; }
+.table-footer { padding: 14px 20px; border-top: 1px solid var(--border-color); font-size: 13px; color: var(--text-muted); }
+.amount { font-weight: 700; color: var(--accent-primary); }
+
+.revenue-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+.rev-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 20px 24px;
+  border-radius: var(--border-radius);
+  border: 1px solid var(--border-color);
+  background: var(--bg-card);
+  transition: var(--transition);
+}
+.rev-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
+.rev-icon { font-size: 28px; }
+.rev-label { font-size: 13px; color: var(--text-muted); margin-bottom: 4px; }
+.rev-card h3 { font-size: 22px; font-weight: 800; }
+.rev-paid h3 { color: var(--success); }
+.rev-pending h3 { color: var(--warning); }

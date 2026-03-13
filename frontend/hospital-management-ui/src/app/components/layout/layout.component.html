@@ -1,0 +1,71 @@
+<div class="layout" [class.sidebar-collapsed]="sidebarCollapsed">
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <div class="logo">
+        <span class="logo-icon">🏥</span>
+        @if (!sidebarCollapsed) {
+          <span class="logo-text">United Medicity</span>
+        }
+      </div>
+    </div>
+
+    <nav class="sidebar-nav">
+      @for (item of navItems; track item.path) {
+        <a [routerLink]="item.path" routerLinkActive="active" class="nav-item">
+          <span class="nav-icon">{{ item.icon }}</span>
+          @if (!sidebarCollapsed) {
+            <span class="nav-label">{{ item.label }}</span>
+          }
+        </a>
+      }
+    </nav>
+
+    <div class="sidebar-footer">
+      <button class="nav-item logout-btn" (click)="logout()">
+        <span class="nav-icon">🚪</span>
+        @if (!sidebarCollapsed) {
+          <span class="nav-label">Logout</span>
+        }
+      </button>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <div class="main-area">
+    <!-- Header -->
+    <header class="header">
+      <div class="header-left">
+        <button class="toggle-btn" (click)="toggleSidebar()">
+          @if (sidebarCollapsed) {
+            <span>☰</span>
+          } @else {
+            <span>✕</span>
+          }
+        </button>
+        <h2 class="header-title">United Medicity</h2>
+      </div>
+      <div class="header-right">
+        <button class="theme-toggle" (click)="toggleTheme()" title="Toggle theme">
+          @if (isDarkMode) {
+            <span>☀️</span>
+          } @else {
+            <span>🌙</span>
+          }
+        </button>
+        <div class="user-info">
+          <div class="user-avatar">{{ username.charAt(0).toUpperCase() }}</div>
+          <div class="user-details">
+            <span class="user-name">{{ username }}</span>
+            <span class="user-role">{{ role }}</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Page Content -->
+    <main class="content">
+      <router-outlet></router-outlet>
+    </main>
+  </div>
+</div>

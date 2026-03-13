@@ -1,0 +1,160 @@
+<div class="signup-page">
+  <div class="signup-bg">
+    <div class="bg-shape bg-shape-1"></div>
+    <div class="bg-shape bg-shape-2"></div>
+    <div class="bg-shape bg-shape-3"></div>
+    <div class="bg-shape bg-shape-4"></div>
+  </div>
+
+  <div class="signup-card">
+    <div class="signup-header">
+      <div class="logo">
+        <span class="logo-icon">🏥</span>
+        <span class="logo-text">United Medicity</span>
+      </div>
+      <h1>Create Account</h1>
+      <p>Join United Medicity</p>
+    </div>
+
+    <form (ngSubmit)="onSubmit()" class="signup-form">
+      <!-- Full Name -->
+      <div class="form-group">
+        <label for="fullName">Full Name</label>
+        <div class="input-wrapper">
+          <span class="input-icon">👤</span>
+          <input
+            type="text"
+            id="fullName"
+            class="form-control"
+            [(ngModel)]="formData.fullName"
+            name="fullName"
+            placeholder="Enter your full name"
+            autocomplete="name"
+          />
+        </div>
+      </div>
+
+      <!-- Username -->
+      <div class="form-group">
+        <label for="username">Username <span class="required">*</span></label>
+        <div class="input-wrapper">
+          <span class="input-icon">🆔</span>
+          <input
+            type="text"
+            id="username"
+            class="form-control"
+            [(ngModel)]="formData.username"
+            name="username"
+            placeholder="Choose a username (min 3 chars)"
+            autocomplete="username"
+            minlength="3"
+            required
+          />
+        </div>
+      </div>
+
+      <!-- Email -->
+      <div class="form-group">
+        <label for="email">Email</label>
+        <div class="input-wrapper">
+          <span class="input-icon">📧</span>
+          <input
+            type="email"
+            id="email"
+            class="form-control"
+            [(ngModel)]="formData.email"
+            name="email"
+            placeholder="Enter your email (optional)"
+            autocomplete="email"
+          />
+        </div>
+      </div>
+
+      <!-- Password -->
+      <div class="form-group">
+        <label for="password">Password <span class="required">*</span></label>
+        <div class="input-wrapper">
+          <span class="input-icon">🔒</span>
+          <input
+            [type]="showPassword ? 'text' : 'password'"
+            id="password"
+            class="form-control has-toggle"
+            [(ngModel)]="formData.password"
+            (ngModelChange)="onPasswordChange()"
+            name="password"
+            placeholder="Create a password (min 6 chars)"
+            autocomplete="new-password"
+            minlength="6"
+            required
+          />
+          <button type="button" class="toggle-pw" (click)="showPassword = !showPassword">
+            {{ showPassword ? '🙈' : '👁️' }}
+          </button>
+        </div>
+        @if (formData.password.length > 0) {
+          <div class="password-strength">
+            <div class="strength-bar">
+              <div
+                class="strength-fill"
+                [style.width.%]="passwordStrength * 20"
+                [style.background]="passwordStrengthColor"
+              ></div>
+            </div>
+            <span class="strength-label" [style.color]="passwordStrengthColor">
+              {{ passwordStrengthLabel }}
+            </span>
+          </div>
+        }
+      </div>
+
+      <!-- Confirm Password -->
+      <div class="form-group">
+        <label for="confirmPassword">Confirm Password <span class="required">*</span></label>
+        <div class="input-wrapper">
+          <span class="input-icon">🔐</span>
+          <input
+            [type]="showConfirmPassword ? 'text' : 'password'"
+            id="confirmPassword"
+            class="form-control has-toggle"
+            [(ngModel)]="formData.confirmPassword"
+            name="confirmPassword"
+            placeholder="Re-enter your password"
+            autocomplete="new-password"
+            required
+            [class.is-invalid]="!passwordsMatch"
+          />
+          <button type="button" class="toggle-pw" (click)="showConfirmPassword = !showConfirmPassword">
+            {{ showConfirmPassword ? '🙈' : '👁️' }}
+          </button>
+        </div>
+        @if (!passwordsMatch) {
+          <span class="field-error">Passwords do not match</span>
+        }
+      </div>
+
+      @if (error) {
+        <div class="error-message">
+          <span>⚠️</span> {{ error }}
+        </div>
+      }
+
+      @if (success) {
+        <div class="success-message">
+          <span>✅</span> {{ success }}
+        </div>
+      }
+
+      <button type="submit" class="btn btn-primary signup-btn" [disabled]="loading">
+        @if (loading) {
+          <span class="spinner"></span> Creating account...
+        } @else {
+          Create Account
+        }
+      </button>
+    </form>
+
+    <div class="signup-footer">
+      <p>Already have an account? <a routerLink="/login" class="link">Sign In</a></p>
+    </div>
+  </div>
+</div>

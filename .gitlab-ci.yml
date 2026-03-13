@@ -1,0 +1,53 @@
+image: node:latest
+
+stages:
+  - build
+  - test
+  - deploy
+
+variables:
+  # General variables
+  FRONTEND_DIR: "frontend/hospital-management-ui"
+  BACKEND_DIR: "backend/HospitalManagement.API"
+
+# --- Frontend Jobs ---
+build-frontend:
+  stage: build
+  script:
+    - cd $FRONTEND_DIR
+    - npm install
+    - npm run build
+  artifacts:
+    paths:
+      - $FRONTEND_DIR/dist/
+
+test-frontend:
+  stage: test
+  script:
+    - cd $FRONTEND_DIR
+    - npm install
+    - npm run test -- --watch=false --browsers=ChromeHeadless
+
+# --- Backend Jobs ---
+build-backend:
+  image: mcr.microsoft.com/dotnet/sdk:8.0
+  stage: build
+  script:
+    - cd $BACKEND_DIR
+    - dotnet restore
+    - dotnet build -c Release
+
+test-backend:
+  image: mcr.microsoft.com/dotnet/sdk:8.0
+  stage: test
+  script:
+    - cd $BACKEND_DIR
+    - dotnet test
+
+# --- Optional Deploy Job ---
+deploy:
+  stage: deploy
+  script:
+    - echo "Deploying the Hospital Management System..."
+  only:
+    - main

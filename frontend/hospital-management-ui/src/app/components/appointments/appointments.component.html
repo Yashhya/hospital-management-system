@@ -1,0 +1,115 @@
+<div class="appointments-page">
+  <div class="page-header">
+    <div>
+      <h1>Appointments</h1>
+      <p class="subtitle">Schedule and manage appointments</p>
+    </div>
+    <div class="header-actions">
+      <div class="search-bar">
+        <span class="search-icon">🔍</span>
+        <input type="text" class="form-control" placeholder="Search..."
+          [(ngModel)]="searchQuery" (input)="filter()" />
+      </div>
+      <select class="form-control filter-select" [(ngModel)]="statusFilter" (change)="filter()">
+        <option value="">All Status</option>
+        <option>Scheduled</option>
+        <option>Completed</option>
+        <option>Cancelled</option>
+      </select>
+      <button class="btn btn-primary" (click)="openAdd()">
+        <span>+</span> Book Appointment
+      </button>
+    </div>
+  </div>
+
+  @if (loading) {
+    <div class="card"><p style="text-align:center; padding: 40px; color: var(--text-muted);">Loading...</p></div>
+  } @else {
+    <div class="card table-card">
+      <div class="table-wrapper">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Patient</th>
+              <th>Doctor</th>
+              <th>Date</th>
+              <th>Time</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (apt of filteredAppointments; track apt.appointmentId; let i = $index) {
+              <tr>
+                <td>{{ i + 1 }}</td>
+                <td><strong>{{ apt.patientName }}</strong></td>
+                <td>{{ apt.doctorName }}</td>
+                <td>{{ apt.appointmentDate | date:'mediumDate' }}</td>
+                <td>{{ apt.appointmentTime }}</td>
+                <td><span class="badge" [ngClass]="getStatusClass(apt.status)">{{ apt.status }}</span></td>
+                <td>
+                  @if (apt.status === 'Scheduled') {
+                    <button class="btn btn-danger btn-sm" (click)="cancel(apt.appointmentId)">Cancel</button>
+                  } @else {
+                    <span style="color:var(--text-muted)">-</span>
+                  }
+                </td>
+              </tr>
+            } @empty {
+              <tr><td colspan="7" style="text-align:center; padding:40px; color:var(--text-muted);">No appointments found</td></tr>
+            }
+          </tbody>
+        </table>
+      </div>
+      <div class="table-footer">Showing {{ filteredAppointments.length }} of {{ appointments.length }} appointments</div>
+    </div>
+  }
+
+  @if (showModal) {
+    <div class="modal-overlay" (click)="showModal = false">
+      <div class="modal-content" (click)="$event.stopPropagation()">
+        <div class="modal-header">
+          <h2>Book Appointment</h2>
+          <button class="modal-close" (click)="showModal = false">✕</button>
+        </div>
+        <form (ngSubmit)="save()">
+          @if (isAdmin) {
+            <div class="form-group">
+              <label>Patient *</label>
+              <select class="form-control" [(ngModel)]="form.patientId" name="patientId" required>
+                <option [ngValue]="0" disabled>Select Patient</option>
+                @for (p of patients; track p.patientId) {
+                  <option [ngValue]="p.patientId">{{ p.patientName }}</option>
+                }
+              </select>
+            </div>
+          }
+          <div class="form-group">
+            <label>Doctor *</label>
+            <select class="form-control" [(ngModel)]="form.doctorId" name="doctorId" required>
+              <option [ngValue]="0" disabled>Select Doctor</option>
+              @for (d of doctors; track d.doctorId) {
+                <option [ngValue]="d.doctorId">{{ d.doctorName }} — {{ d.specializationName }}</option>
+              }
+            </select>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Date *</label>
+              <input type="date" class="form-control" [(ngModel)]="form.appointmentDate" name="date" required />
+            </div>
+            <div class="form-group">
+              <label>Time *</label>
+              <input type="time" class="form-control" [(ngModel)]="form.appointmentTime" name="time" required />
+            </div>
+          </div>
+          <div class="modal-actions">
+            <button type="button" class="btn btn-outline" (click)="showModal = false">Cancel</button>
+            <button type="submit" class="btn btn-primary">Book Appointment</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  }
+</div>

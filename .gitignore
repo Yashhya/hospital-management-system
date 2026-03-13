@@ -1,0 +1,24 @@
+# Ignore frontend and backend build/dependencies
+node_modules/
+dist/
+.angular/
+coverage/
+
+# .NET / Backend
+bin/
+obj/
+appsettings.Development.json
+appsettings.Production.json
+
+# IDEs
+.vscode/
+.idea/
+*.suo
+*.user
+
+# Env
+.env
+
+# DB
+*.sqlite
+*.db

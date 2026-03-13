@@ -1,0 +1,115 @@
+<div class="dashboard">
+  <div class="page-header">
+    <div>
+      <h1>{{ isAdmin ? 'Admin Dashboard' : 'Patient Portal' }}</h1>
+      <p class="subtitle">Welcome back, {{ username }}! Here's your hospital overview.</p>
+    </div>
+  </div>
+
+  @if (loading) {
+    <div class="loading-grid">
+      @for (i of [1,2,3,4,5,6]; track i) {
+        <div class="skeleton-card"></div>
+      }
+    </div>
+  } @else {
+  @if (isAdmin) {
+    <div class="stats-grid">
+      @for (card of statsCards; track card.key; let i = $index) {
+        <div class="stat-card" [style.animation-delay]="i * 0.08 + 's'" [routerLink]="card.route">
+          <div class="stat-icon" [style.background]="card.gradient">
+            <span>{{ card.icon }}</span>
+          </div>
+          <div class="stat-info">
+            <p class="stat-label">{{ card.label }}</p>
+            <h3 class="stat-value">
+              @if (card.prefix) {
+                <span class="stat-prefix">{{ card.prefix }}</span>
+              }
+              {{ getValue(card.key) | number }}
+            </h3>
+          </div>
+          <div class="stat-decoration" [style.background]="card.gradient"></div>
+        </div>
+      }
+    </div>
+
+    <div class="charts-grid">
+      <div class="card chart-card">
+        <h3>Monthly Revenue</h3>
+        <div class="chart-container">
+          <canvas baseChart
+                  [data]="profitChartData"
+                  [options]="chartOptions"
+                  [type]="'line'">
+          </canvas>
+        </div>
+      </div>
+      <div class="card chart-card">
+        <h3>Appointments Per Day</h3>
+        <div class="chart-container">
+          <canvas baseChart
+                  [data]="apptChartData"
+                  [options]="chartOptions"
+                  [type]="'bar'">
+          </canvas>
+        </div>
+      </div>
+      <div class="card chart-card">
+        <h3>Patient Registration Growth</h3>
+        <div class="chart-container">
+          <canvas baseChart
+                  [data]="growthChartData"
+                  [options]="chartOptions"
+                  [type]="'line'">
+          </canvas>
+        </div>
+      </div>
+    </div>
+  }
+
+    <div class="info-section">
+      <div class="card welcome-card">
+        <h2>🏥 United Medicity</h2>
+        <p>Manage your hospital operations efficiently. Use the sidebar to navigate between modules:</p>
+        <div class="feature-list">
+          <div class="feature-item pointer" routerLink="/patients">
+            <span class="feature-icon">🧑‍🤝‍🧑</span>
+            <div>
+              <strong>Patients</strong>
+              <p>Register and manage patient records</p>
+            </div>
+          </div>
+          <div class="feature-item pointer" routerLink="/doctors">
+            <span class="feature-icon">👨‍⚕️</span>
+            <div>
+              <strong>Doctors</strong>
+              <p>Manage doctors and specializations</p>
+            </div>
+          </div>
+          <div class="feature-item pointer" routerLink="/appointments">
+            <span class="feature-icon">📅</span>
+            <div>
+              <strong>Appointments</strong>
+              <p>Schedule and track appointments</p>
+            </div>
+          </div>
+          <div class="feature-item pointer" routerLink="/medical-records">
+            <span class="feature-icon">📋</span>
+            <div>
+              <strong>Medical Records</strong>
+              <p>Maintain diagnosis and treatment history</p>
+            </div>
+          </div>
+          <div class="feature-item pointer" routerLink="/billing">
+            <span class="feature-icon">💳</span>
+            <div>
+              <strong>Billing</strong>
+              <p>Generate and manage bills</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  }
+</div>

@@ -1,0 +1,118 @@
+<div class="patients-page">
+  <div class="page-header">
+    <div>
+      <h1>Patients Management</h1>
+      <p class="subtitle">Manage patient records and information</p>
+    </div>
+    <div class="header-actions">
+      <div class="search-bar">
+        <span class="search-icon">🔍</span>
+        <input type="text" class="form-control" placeholder="Search patients..."
+          [(ngModel)]="searchQuery" (input)="filter()" />
+      </div>
+      <button class="btn btn-primary" (click)="openAdd()">
+        <span>+</span> Add Patient
+      </button>
+    </div>
+  </div>
+
+  @if (loading) {
+    <div class="card"><p style="text-align:center; padding: 40px; color: var(--text-muted);">Loading patients...</p></div>
+  } @else {
+    <div class="card table-card">
+      <div class="table-wrapper">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Patient Name</th>
+              <th>Gender</th>
+              <th>Date of Birth</th>
+              <th>Phone</th>
+              <th>Email</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (patient of filteredPatients; track patient.patientId; let i = $index) {
+              <tr>
+                <td>{{ i + 1 }}</td>
+                <td><strong>{{ patient.patientName }}</strong></td>
+                <td><span class="badge" [class.badge-info]="patient.gender === 'Male'" [class.badge-warning]="patient.gender === 'Female'" [class.badge-success]="patient.gender === 'Other'">{{ patient.gender }}</span></td>
+                <td>{{ patient.dateOfBirth | date:'mediumDate' }}</td>
+                <td>{{ patient.phone }}</td>
+                <td>{{ patient.email || '-' }}</td>
+                <td>
+                  <div class="action-btns">
+                    <button class="btn btn-outline btn-sm" (click)="openEdit(patient)">✏️ Edit</button>
+                    <button class="btn btn-danger btn-sm" (click)="delete(patient.patientId)">🗑️</button>
+                  </div>
+                </td>
+              </tr>
+            } @empty {
+              <tr><td colspan="7" style="text-align:center; padding:40px; color:var(--text-muted);">No patients found</td></tr>
+            }
+          </tbody>
+        </table>
+      </div>
+      <div class="table-footer">
+        <span>Showing {{ filteredPatients.length }} of {{ patients.length }} patients</span>
+      </div>
+    </div>
+  }
+
+  @if (showModal) {
+    <div class="modal-overlay" (click)="showModal = false">
+      <div class="modal-content" (click)="$event.stopPropagation()">
+        <div class="modal-header">
+          <h2>{{ editMode ? 'Edit Patient' : 'Add New Patient' }}</h2>
+          <button class="modal-close" (click)="showModal = false">✕</button>
+        </div>
+
+        <form (ngSubmit)="save()">
+          <div class="form-row">
+            <div class="form-group">
+              <label>Patient Name *</label>
+              <input type="text" class="form-control" [(ngModel)]="form.patientName" name="patientName" required placeholder="Enter full name" />
+            </div>
+            <div class="form-group">
+              <label>Gender *</label>
+              <select class="form-control" [(ngModel)]="form.gender" name="gender" required>
+                <option value="">Select Gender</option>
+                <option>Male</option>
+                <option>Female</option>
+                <option>Other</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label>Date of Birth *</label>
+              <input type="date" class="form-control" [(ngModel)]="form.dateOfBirth" name="dob" required />
+            </div>
+            <div class="form-group">
+              <label>Phone *</label>
+              <input type="text" class="form-control" [(ngModel)]="form.phone" name="phone" required placeholder="Phone number" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Email</label>
+            <input type="email" class="form-control" [(ngModel)]="form.email" name="email" placeholder="Email address" />
+          </div>
+
+          <div class="form-group">
+            <label>Address</label>
+            <textarea class="form-control" [(ngModel)]="form.address" name="address" rows="3" placeholder="Full address"></textarea>
+          </div>
+
+          <div class="modal-actions">
+            <button type="button" class="btn btn-outline" (click)="showModal = false">Cancel</button>
+            <button type="submit" class="btn btn-primary">{{ editMode ? 'Update' : 'Create' }} Patient</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  }
+</div>
