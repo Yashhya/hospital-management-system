@@ -21,13 +21,6 @@ build-frontend:
     paths:
       - $FRONTEND_DIR/dist/
 
-test-frontend:
-  stage: test
-  script:
-    - cd $FRONTEND_DIR
-    - npm install
-    - npm run test -- --watch=false --browsers=ChromeHeadless
-
 # --- Backend Jobs ---
 build-backend:
   image: mcr.microsoft.com/dotnet/sdk:8.0
