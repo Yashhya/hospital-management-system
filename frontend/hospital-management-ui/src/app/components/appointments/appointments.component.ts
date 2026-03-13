@@ -74,7 +74,13 @@ export class AppointmentsComponent implements OnInit {
 
   save(): void {
     if (this.isAdmin && !this.form.patientId) return;
-    if (!this.form.doctorId || !this.form.appointmentDate || !this.form.appointmentTime) return;
+    
+    // If it's a regular user, force setting the form's patientId to the logged-in user's patientId
+    if (!this.isAdmin && this.patientId) {
+      this.form.patientId = this.patientId;
+    }
+
+    if (!this.form.doctorId || !this.form.appointmentDate || !this.form.appointmentTime || !this.form.patientId) return;
 
     this.apiService.createAppointment(this.form).subscribe({
       next: () => { this.showModal = false; this.loadAppointments(); }
